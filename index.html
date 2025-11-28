@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemini Website</title>
+</head>
+
+<body>
+  <h2>AI Chat with Gemini</h2>
+
+  <textarea id="input" placeholder="Tulis pertanyaan..." rows="4"></textarea>
+  <br><br>
+
+  <button onclick="sendToGemini()">Kirim</button>
+
+  <h3>Jawaban:</h3>
+  <div id="output"></div>
+
+  <script type="module">
+    import { GoogleGenerativeAI } from "https://esm.run/@google/generative-ai";
+
+    const API_KEY = "gen-lang-client-0993359631";
+
+    const genAI = new GoogleGenerativeAI(API_KEY);
+    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+
+    async function sendToGemini() {
+      const text = document.getElementById("input").value;
+      const result = await model.generateContent(text);
+      document.getElementById("output").innerText =
+        result.response.text();
+    }
+  </script>
+</body>
+</html>
